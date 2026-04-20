@@ -24,7 +24,7 @@ function formatTimestamp(isoString: string): string {
 export default function StockHistoryLog({ movements }: StockHistoryLogProps) {
   if (movements.length === 0) {
     return (
-      <div className="rounded-xl border border-slate-200 bg-white px-6 py-10 text-center text-sm text-slate-500">
+      <div className="rounded-xl border border-stone-200 bg-white px-6 py-10 text-center text-sm text-stone-500">
         No stock movements recorded.
       </div>
     );
@@ -36,25 +36,25 @@ export default function StockHistoryLog({ movements }: StockHistoryLogProps) {
   );
 
   return (
-    <div className="rounded-xl border border-slate-200 bg-white overflow-hidden">
+    <div className="rounded-xl border border-stone-200 bg-white overflow-hidden">
       <table className="w-full text-sm">
         <thead>
-          <tr className="border-b border-slate-200">
-            <th className="text-left bg-slate-50 text-xs font-medium text-slate-500 uppercase tracking-wide px-4 py-3">
+          <tr className="border-b border-stone-200">
+            <th className="text-left bg-stone-50 text-xs font-medium text-stone-500 uppercase tracking-wide px-4 py-3">
               Timestamp
             </th>
-            <th className="text-right bg-slate-50 text-xs font-medium text-slate-500 uppercase tracking-wide px-4 py-3">
+            <th className="text-right bg-stone-50 text-xs font-medium text-stone-500 uppercase tracking-wide px-4 py-3">
               Adjustment
             </th>
-            <th className="text-left bg-slate-50 text-xs font-medium text-slate-500 uppercase tracking-wide px-4 py-3">
+            <th className="text-left bg-stone-50 text-xs font-medium text-stone-500 uppercase tracking-wide px-4 py-3">
               Source
             </th>
-            <th className="text-left bg-slate-50 text-xs font-medium text-slate-500 uppercase tracking-wide px-4 py-3">
+            <th className="text-left bg-stone-50 text-xs font-medium text-stone-500 uppercase tracking-wide px-4 py-3">
               Reason
             </th>
           </tr>
         </thead>
-        <tbody className="divide-y divide-slate-100">
+        <tbody className="divide-y divide-stone-100">
           {sorted.map((movement) => {
             const isPositive = movement.delta_kg > 0;
             const deltaLabel = isPositive
@@ -66,7 +66,7 @@ export default function StockHistoryLog({ movements }: StockHistoryLogProps) {
               sourceNode = (
                 <Link
                   href={`/roasting/${movement.roast_record_id}`}
-                  className="text-slate-700 underline underline-offset-2 hover:text-slate-900"
+                  className="text-stone-700 underline underline-offset-2 hover:text-stone-900"
                   onClick={(e) => e.stopPropagation()}
                 >
                   Roast batch
@@ -74,17 +74,17 @@ export default function StockHistoryLog({ movements }: StockHistoryLogProps) {
               );
             } else if (movement.source === "manual") {
               sourceNode = (
-                <span className="text-slate-500">Manual adjustment</span>
+                <span className="text-stone-500">Manual adjustment</span>
               );
             } else {
               sourceNode = (
-                <span className="text-slate-500">Initial stock</span>
+                <span className="text-stone-500">Initial stock</span>
               );
             }
 
             return (
-              <tr key={movement.id} className="border-t border-slate-100">
-                <td className="px-4 py-3 text-slate-500 tabular-nums whitespace-nowrap">
+              <tr key={movement.id} className="border-t border-stone-100">
+                <td className="px-4 py-3 text-stone-500 tabular-nums whitespace-nowrap">
                   {formatTimestamp(movement.created_at)}
                 </td>
                 <td
@@ -95,7 +95,7 @@ export default function StockHistoryLog({ movements }: StockHistoryLogProps) {
                   {deltaLabel}
                 </td>
                 <td className="px-4 py-3">{sourceNode}</td>
-                <td className="px-4 py-3 text-slate-700">{movement.reason}</td>
+                <td className="px-4 py-3 text-stone-700">{movement.reason}</td>
               </tr>
             );
           })}

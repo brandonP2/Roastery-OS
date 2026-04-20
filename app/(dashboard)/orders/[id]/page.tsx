@@ -20,7 +20,7 @@ const STATUS_BADGE_COLORS: Record<OrderStatus, string> = {
   pending: "bg-yellow-100 text-yellow-700",
   in_production: "bg-blue-100 text-blue-700",
   ready: "bg-green-100 text-green-700",
-  delivered: "bg-slate-100 text-slate-600",
+  delivered: "bg-stone-100 text-stone-600",
 };
 
 export default async function OrderDetailPage({ params }: OrderDetailPageProps) {
@@ -74,17 +74,17 @@ export default async function OrderDetailPage({ params }: OrderDetailPageProps) 
 
   const events: OrderStatusEvent[] = (rawEvents ?? []) as OrderStatusEvent[];
 
-  const FIELD_CLASS = "text-sm font-medium text-slate-700";
-  const VALUE_CLASS = "text-sm text-slate-900 mt-0.5";
+  const FIELD_CLASS = "text-sm font-medium text-stone-700";
+  const VALUE_CLASS = "text-sm text-stone-900 mt-0.5";
 
   return (
     <div className="max-w-4xl space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-lg font-semibold text-slate-900">
+          <h1 className="text-lg font-semibold text-stone-900">
             {order.customer_name}
           </h1>
-          <p className="text-sm text-slate-500 mt-0.5">{lotLabel} · Due {order.due_date}</p>
+          <p className="text-sm text-stone-500 mt-0.5">{lotLabel} · Due {order.due_date}</p>
         </div>
         <div className="flex items-center gap-3">
           <span
@@ -92,14 +92,14 @@ export default async function OrderDetailPage({ params }: OrderDetailPageProps) 
           >
             {STATUS_LABELS[order.current_status]}
           </span>
-          <Link href="/orders" className="text-sm text-slate-500 hover:text-slate-700">
+          <Link href="/orders" className="text-sm text-stone-500 hover:text-stone-700">
             &larr; All orders
           </Link>
         </div>
       </div>
 
-      <div className="rounded-xl border border-slate-200 bg-white p-6">
-        <h2 className="text-lg font-semibold text-slate-900 mb-4">Order Details</h2>
+      <div className="rounded-xl border border-stone-200 bg-white p-6">
+        <h2 className="text-lg font-semibold text-stone-900 mb-4">Order Details</h2>
         <div className="grid grid-cols-2 gap-x-8 gap-y-4">
           <div>
             <p className={FIELD_CLASS}>Customer</p>

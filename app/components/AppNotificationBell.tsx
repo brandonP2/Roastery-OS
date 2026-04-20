@@ -29,20 +29,22 @@ export default function AppNotificationBell({
   const [notifications, setNotifications] = useState<Notification[]>([]);
   const [open, setOpen] = useState(false);
   const [loading, setLoading] = useState(true);
+  const [fetchError, setFetchError] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
   // Fetch initial notifications
   useEffect(() => {
     async function loadNotifications() {
+      setFetchError(false);
       setLoading(true);
       try {
         const res = await fetch("/api/notifications");
-        if (!res.ok) return;
+        if (!res.ok) throw new Error("Non-OK response");
         const data: Notification[] = await res.json();
         setNotifications(data);
         setUnreadCount(data.filter((n) => n.read_at === null).length);
       } catch {
-        // non-fatal
+        setFetchError(true);
       } finally {
         setLoading(false);
       }
@@ -118,7 +120,7 @@ export default function AppNotificationBell({
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
-        className="relative flex items-center justify-center h-8 w-8 rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-700 transition-colors"
+        className="relative flex items-center justify-center h-8 w-8 rounded-lg text-stone-500 hover:bg-stone-100 hover:text-stone-700 transition-colors cursor-pointer"
         aria-label={`Notifications${unreadCount > 0 ? ` (${unreadCount} unread)` : ""}`}
       >
         {/* Bell icon (inline SVG) */}
@@ -139,7 +141,7 @@ export default function AppNotificationBell({
 
         {/* Unread badge */}
         {unreadCount > 0 && (
-          <span className="absolute -top-0.5 -right-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-red-500 text-[10px] font-bold text-white select-none">
+          <span className="absolute -top-0.5 -right-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-amber-500 text-[10px] font-bold text-white select-none">
             {unreadCount > 9 ? "9+" : unreadCount}
           </span>
         )}
@@ -147,21 +149,27 @@ export default function AppNotificationBell({
 
       {/* Dropdown */}
       {open && (
-        <div className="absolute right-0 top-full mt-2 w-80 rounded-xl border border-slate-200 bg-white shadow-lg z-50 overflow-hidden">
-          <div className="flex items-center justify-between px-4 py-3 border-b border-slate-100">
-            <h3 className="text-sm font-semibold text-slate-900">Notifications</h3>
+        <div className="absolute right-0 top-full mt-2 w-80 rounded-2xl border border-stone-200 bg-white shadow-lg z-50 overflow-hidden">
+          <div className="flex items-center justify-between px-4 py-3 border-b border-stone-100">
+            <h3 className="text-sm font-semibold text-stone-900">Notifications</h3>
             {unreadCount > 0 && (
-              <span className="text-xs text-slate-500">{unreadCount} unread</span>
+              <span className="text-xs font-medium text-amber-600 bg-amber-50 px-2 py-0.5 rounded-full">
+                {unreadCount} unread
+              </span>
             )}
           </div>
 
-          <div className="max-h-80 overflow-y-auto divide-y divide-slate-50">
+          <div className="max-h-80 overflow-y-auto divide-y divide-stone-50">
             {loading ? (
-              <div className="px-4 py-6 text-center text-sm text-slate-400">
+              <div className="px-4 py-6 text-center text-sm text-stone-400">
                 Loading…
               </div>
+            ) : !loading && fetchError ? (
+              <div className="px-4 py-6 text-center text-sm text-red-500">
+                Could not load notifications.
+              </div>
             ) : notifications.length === 0 ? (
-              <div className="px-4 py-6 text-center text-sm text-slate-400">
+              <div className="px-4 py-6 text-center text-sm text-stone-400">
                 No notifications yet.
               </div>
             ) : (
@@ -170,19 +178,19 @@ export default function AppNotificationBell({
                   key={notif.id}
                   type="button"
                   onClick={() => handleNotificationClick(notif)}
-                  className={`w-full text-left px-4 py-3 hover:bg-slate-50 transition-colors ${
-                    notif.read_at === null ? "bg-blue-50/40" : ""
+                  className={`w-full text-left px-4 py-3 hover:bg-stone-50 transition-colors cursor-pointer ${
+                    notif.read_at === null ? "bg-amber-50/50" : ""
                   }`}
                 >
                   <div className="flex items-start gap-2">
                     {notif.read_at === null && (
-                      <span className="mt-1.5 h-2 w-2 flex-shrink-0 rounded-full bg-blue-500" />
+                      <span className="mt-1.5 h-2 w-2 flex-shrink-0 rounded-full bg-amber-500" />
                     )}
                     <div className={notif.read_at !== null ? "ml-4" : ""}>
-                      <p className="text-sm text-slate-800 leading-snug">
+                      <p className="text-sm text-stone-800 leading-snug">
                         {notif.message}
                       </p>
-                      <p className="text-xs text-slate-400 mt-0.5 tabular-nums">
+                      <p className="text-xs text-stone-400 mt-0.5 tabular-nums">
                         {formatTimeAgo(notif.created_at)}
                       </p>
                     </div>

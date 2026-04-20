@@ -102,7 +102,7 @@ export default function GhostSelector({
     <div className="flex items-center gap-3">
       <label
         htmlFor="ghost-selector"
-        className="text-sm font-medium text-slate-700 whitespace-nowrap"
+        className="text-sm font-medium text-stone-700 whitespace-nowrap"
       >
         Ghost overlay:
       </label>
@@ -111,7 +111,7 @@ export default function GhostSelector({
         value={selected}
         onChange={handleChange}
         disabled={uiState === "loading" || fetching}
-        className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900/20 disabled:opacity-50 disabled:cursor-not-allowed"
+        className="w-full rounded-lg border border-stone-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-stone-900/20 disabled:opacity-50 disabled:cursor-not-allowed"
       >
         <option value="">No ghost overlay</option>
         {options.map((opt) => (
@@ -121,7 +121,7 @@ export default function GhostSelector({
         ))}
       </select>
       {fetching && (
-        <span className="text-xs text-slate-500 whitespace-nowrap">
+        <span className="text-xs text-stone-500 whitespace-nowrap">
           Loading…
         </span>
       )}

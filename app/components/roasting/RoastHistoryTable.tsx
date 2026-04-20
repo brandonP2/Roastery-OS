@@ -13,7 +13,7 @@ interface RoastHistoryTableProps {
 }
 
 const INPUT_CLASS =
-  "rounded-lg border border-slate-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900/20";
+  "rounded-lg border border-stone-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-stone-900/20";
 
 const PER_PAGE = 20;
 
@@ -50,10 +50,10 @@ export default function RoastHistoryTable({
   return (
     <div className="space-y-4">
       {/* Filter bar */}
-      <div className="rounded-xl border border-slate-200 bg-white p-4">
+      <div className="rounded-xl border border-stone-200 bg-white p-4">
         <div className="flex flex-wrap gap-3 items-end">
           <div>
-            <label className="block text-xs font-medium text-slate-500 mb-1">
+            <label className="block text-xs font-medium text-stone-500 mb-1">
               From
             </label>
             <input
@@ -64,7 +64,7 @@ export default function RoastHistoryTable({
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-slate-500 mb-1">
+            <label className="block text-xs font-medium text-stone-500 mb-1">
               To
             </label>
             <input
@@ -75,7 +75,7 @@ export default function RoastHistoryTable({
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-slate-500 mb-1">
+            <label className="block text-xs font-medium text-stone-500 mb-1">
               Origin
             </label>
             <input
@@ -87,7 +87,7 @@ export default function RoastHistoryTable({
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-slate-500 mb-1">
+            <label className="block text-xs font-medium text-stone-500 mb-1">
               Processing
             </label>
             <input
@@ -99,7 +99,7 @@ export default function RoastHistoryTable({
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-slate-500 mb-1">
+            <label className="block text-xs font-medium text-stone-500 mb-1">
               Roaster
             </label>
             <input
@@ -112,7 +112,7 @@ export default function RoastHistoryTable({
           </div>
           <button
             onClick={handleApplyFilters}
-            className="bg-slate-900 text-white rounded-lg px-4 py-2 text-sm font-medium hover:bg-slate-700"
+            className="bg-stone-900 text-white rounded-xl px-4 py-2 text-sm font-medium hover:bg-stone-700"
           >
             Apply Filters
           </button>
@@ -120,64 +120,64 @@ export default function RoastHistoryTable({
       </div>
 
       {/* Table */}
-      <div className="rounded-xl border border-slate-200 bg-white overflow-hidden">
+      <div className="rounded-xl border border-stone-200 bg-white overflow-hidden">
         {roasts.length === 0 ? (
-          <div className="px-6 py-12 text-center text-sm text-slate-500">
+          <div className="px-6 py-12 text-center text-sm text-stone-500">
             No roasts recorded yet.
           </div>
         ) : (
           <table className="w-full text-sm">
             <thead>
-              <tr className="bg-slate-50 border-b border-slate-200">
-                <th className="text-left px-4 py-3 text-xs font-medium text-slate-500 uppercase tracking-wide">
+              <tr className="bg-stone-50 border-b border-stone-200">
+                <th className="text-left px-4 py-3 text-xs font-medium text-stone-500 uppercase tracking-wide">
                   Date
                 </th>
-                <th className="text-left px-4 py-3 text-xs font-medium text-slate-500 uppercase tracking-wide">
+                <th className="text-left px-4 py-3 text-xs font-medium text-stone-500 uppercase tracking-wide">
                   Origin
                 </th>
-                <th className="text-left px-4 py-3 text-xs font-medium text-slate-500 uppercase tracking-wide">
+                <th className="text-left px-4 py-3 text-xs font-medium text-stone-500 uppercase tracking-wide">
                   Processing
                 </th>
-                <th className="text-left px-4 py-3 text-xs font-medium text-slate-500 uppercase tracking-wide">
+                <th className="text-left px-4 py-3 text-xs font-medium text-stone-500 uppercase tracking-wide">
                   Roaster
                 </th>
-                <th className="text-right px-4 py-3 text-xs font-medium text-slate-500 uppercase tracking-wide">
+                <th className="text-right px-4 py-3 text-xs font-medium text-stone-500 uppercase tracking-wide">
                   Green (kg)
                 </th>
-                <th className="text-right px-4 py-3 text-xs font-medium text-slate-500 uppercase tracking-wide">
+                <th className="text-right px-4 py-3 text-xs font-medium text-stone-500 uppercase tracking-wide">
                   Drop Temp (°C)
                 </th>
-                <th className="text-right px-4 py-3 text-xs font-medium text-slate-500 uppercase tracking-wide">
+                <th className="text-right px-4 py-3 text-xs font-medium text-stone-500 uppercase tracking-wide">
                   Drop Time (min)
                 </th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-stone-100">
               {roasts.map((roast) => (
                 <tr
                   key={roast.id}
                   onClick={() => onRowClick(roast.id)}
-                  className="hover:bg-slate-50 cursor-pointer"
+                  className="hover:bg-stone-50 cursor-pointer"
                 >
-                  <td className="px-4 py-3 text-slate-700">
+                  <td className="px-4 py-3 text-stone-700">
                     {formatDate(roast.date)}
                   </td>
-                  <td className="px-4 py-3 text-slate-700">
+                  <td className="px-4 py-3 text-stone-700">
                     {roast.coffee_origin}
                   </td>
-                  <td className="px-4 py-3 text-slate-500">
+                  <td className="px-4 py-3 text-stone-500">
                     {roast.processing_method}
                   </td>
-                  <td className="px-4 py-3 text-slate-500">
+                  <td className="px-4 py-3 text-stone-500">
                     {roast.roaster_used}
                   </td>
-                  <td className="px-4 py-3 text-right text-slate-700 tabular-nums">
+                  <td className="px-4 py-3 text-right text-stone-700 tabular-nums">
                     {roast.green_weight_kg.toFixed(1)}
                   </td>
-                  <td className="px-4 py-3 text-right text-slate-700 tabular-nums">
+                  <td className="px-4 py-3 text-right text-stone-700 tabular-nums">
                     {roast.drop_temp_c}
                   </td>
-                  <td className="px-4 py-3 text-right text-slate-700 tabular-nums">
+                  <td className="px-4 py-3 text-right text-stone-700 tabular-nums">
                     {roast.drop_time_min.toFixed(1)}
                   </td>
                 </tr>
@@ -188,22 +188,22 @@ export default function RoastHistoryTable({
 
         {/* Pagination */}
         {total > 0 && (
-          <div className="flex items-center justify-between px-4 py-3 border-t border-slate-200">
-            <span className="text-sm text-slate-500">
+          <div className="flex items-center justify-between px-4 py-3 border-t border-stone-200">
+            <span className="text-sm text-stone-500">
               Page {page} of {totalPages}
             </span>
             <div className="flex gap-2">
               <button
                 onClick={() => onPageChange(page - 1)}
                 disabled={page <= 1}
-                className="bg-slate-900 text-white rounded-lg px-4 py-2 text-sm font-medium hover:bg-slate-700 disabled:opacity-40 disabled:cursor-not-allowed"
+                className="bg-stone-900 text-white rounded-xl px-4 py-2 text-sm font-medium hover:bg-stone-700 disabled:opacity-40 disabled:cursor-not-allowed"
               >
                 Previous
               </button>
               <button
                 onClick={() => onPageChange(page + 1)}
                 disabled={page >= totalPages}
-                className="bg-slate-900 text-white rounded-lg px-4 py-2 text-sm font-medium hover:bg-slate-700 disabled:opacity-40 disabled:cursor-not-allowed"
+                className="bg-stone-900 text-white rounded-xl px-4 py-2 text-sm font-medium hover:bg-stone-700 disabled:opacity-40 disabled:cursor-not-allowed"
               >
                 Next
               </button>

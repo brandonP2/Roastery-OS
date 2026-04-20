@@ -37,7 +37,7 @@ export default function NewOrderPageClient({ lotOptions }: NewOrderPageClientPro
 
   return (
     <div className="max-w-4xl">
-      <h1 className="text-lg font-semibold text-slate-900 mb-6">New Order</h1>
+      <h1 className="text-lg font-semibold text-stone-900 mb-6">New Order</h1>
       <OrderForm lotOptions={lotOptions} onSubmit={handleSubmit} />
     </div>
   );

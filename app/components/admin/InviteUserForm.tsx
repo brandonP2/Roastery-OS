@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { isUserRole } from "@/lib/types";
 import type { UserRole } from "@/lib/types";
 
 interface InviteUserFormProps {
@@ -18,8 +19,8 @@ const ROLES: { value: UserRole; label: string }[] = [
 ];
 
 const INPUT_CLASS =
-  "w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900/20";
-const LABEL_CLASS = "text-sm font-medium text-slate-700";
+  "w-full rounded-lg border border-stone-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-stone-900/20";
+const LABEL_CLASS = "text-sm font-medium text-stone-700";
 const ERROR_CLASS = "text-xs text-red-600 mt-0.5";
 
 export default function InviteUserForm({ onInvite }: InviteUserFormProps) {
@@ -66,15 +67,15 @@ export default function InviteUserForm({ onInvite }: InviteUserFormProps) {
 
   if (uiState === "success" && invitedEmail) {
     return (
-      <div className="rounded-xl border border-slate-200 bg-white p-6 text-center">
-        <p className="text-sm font-medium text-slate-900 mb-1">Invite sent!</p>
-        <p className="text-sm text-slate-500 mb-4">
+      <div className="rounded-xl border border-stone-200 bg-white p-6 text-center">
+        <p className="text-sm font-medium text-stone-900 mb-1">Invite sent!</p>
+        <p className="text-sm text-stone-500 mb-4">
           An invitation email has been sent to{" "}
-          <span className="font-medium text-slate-700">{invitedEmail}</span>.
+          <span className="font-medium text-stone-700">{invitedEmail}</span>.
         </p>
         <button
           onClick={handleSendAnother}
-          className="text-sm text-slate-600 hover:text-slate-900 underline"
+          className="text-sm text-stone-600 hover:text-stone-900 underline"
         >
           Invite another user
         </button>
@@ -83,8 +84,8 @@ export default function InviteUserForm({ onInvite }: InviteUserFormProps) {
   }
 
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-6">
-      <h2 className="text-base font-semibold text-slate-900 mb-4">Invite User</h2>
+    <div className="rounded-xl border border-stone-200 bg-white p-6">
+      <h2 className="text-base font-semibold text-stone-900 mb-4">Invite User</h2>
       <form onSubmit={handleSubmit} noValidate className="flex items-end gap-3">
         <div className="flex-1">
           <label htmlFor="invite_email" className={LABEL_CLASS}>
@@ -111,7 +112,10 @@ export default function InviteUserForm({ onInvite }: InviteUserFormProps) {
           <select
             id="invite_role"
             value={role}
-            onChange={(e) => setRole(e.target.value as UserRole)}
+            onChange={(e) => {
+              const val = e.target.value;
+              if (isUserRole(val)) setRole(val);
+            }}
             className={`${INPUT_CLASS} mt-1`}
           >
             {ROLES.map((r) => (
@@ -125,7 +129,7 @@ export default function InviteUserForm({ onInvite }: InviteUserFormProps) {
         <button
           type="submit"
           disabled={uiState === "submitting"}
-          className="h-9 bg-slate-900 text-white rounded-lg px-4 text-sm font-medium hover:bg-slate-700 disabled:opacity-50 disabled:cursor-not-allowed flex-shrink-0"
+          className="h-9 bg-stone-900 text-white rounded-xl px-4 text-sm font-medium hover:bg-stone-700 disabled:opacity-50 disabled:cursor-not-allowed flex-shrink-0"
         >
           {uiState === "submitting" ? "Sending…" : "Send Invite"}
         </button>

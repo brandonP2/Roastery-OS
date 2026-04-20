@@ -15,7 +15,7 @@ const STATUS_COLORS: Record<OrderStatus, string> = {
   pending: "bg-yellow-100 text-yellow-700",
   in_production: "bg-blue-100 text-blue-700",
   ready: "bg-green-100 text-green-700",
-  delivered: "bg-slate-100 text-slate-600",
+  delivered: "bg-stone-100 text-stone-600",
 };
 
 function formatDateTime(iso: string): string {
@@ -32,21 +32,21 @@ function formatDateTime(iso: string): string {
 export default function OrderHistory({ events }: OrderHistoryProps) {
   if (events.length === 0) {
     return (
-      <div className="rounded-xl border border-slate-200 bg-white p-6">
-        <h2 className="text-lg font-semibold text-slate-900 mb-4">History</h2>
-        <p className="text-sm text-slate-500">No status changes recorded yet.</p>
+      <div className="rounded-xl border border-stone-200 bg-white p-6">
+        <h2 className="text-lg font-semibold text-stone-900 mb-4">History</h2>
+        <p className="text-sm text-stone-500">No status changes recorded yet.</p>
       </div>
     );
   }
 
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-6">
-      <h2 className="text-lg font-semibold text-slate-900 mb-4">History</h2>
-      <ol className="relative border-l border-slate-200 space-y-6 ml-3">
+    <div className="rounded-xl border border-stone-200 bg-white p-6">
+      <h2 className="text-lg font-semibold text-stone-900 mb-4">History</h2>
+      <ol className="relative border-l border-stone-200 space-y-6 ml-3">
         {events.map((event) => (
           <li key={event.id} className="ml-4">
             {/* Dot */}
-            <span className="absolute -left-1.5 mt-1.5 h-3 w-3 rounded-full border-2 border-white bg-slate-300" />
+            <span className="absolute -left-1.5 mt-1.5 h-3 w-3 rounded-full border-2 border-white bg-stone-300" />
 
             <div className="flex flex-wrap items-center gap-2">
               {event.from_status && (
@@ -57,7 +57,7 @@ export default function OrderHistory({ events }: OrderHistoryProps) {
                     {STATUS_LABELS[event.from_status]}
                   </span>
                   <svg
-                    className="h-3 w-3 text-slate-400"
+                    className="h-3 w-3 text-stone-400"
                     fill="none"
                     viewBox="0 0 24 24"
                     stroke="currentColor"
@@ -75,7 +75,7 @@ export default function OrderHistory({ events }: OrderHistoryProps) {
               </span>
             </div>
 
-            <p className="mt-1 text-xs text-slate-400 tabular-nums">
+            <p className="mt-1 text-xs text-stone-400 tabular-nums">
               {formatDateTime(event.changed_at)}
             </p>
           </li>

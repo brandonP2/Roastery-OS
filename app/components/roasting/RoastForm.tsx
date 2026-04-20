@@ -16,8 +16,8 @@ interface FormErrors {
 }
 
 const INPUT_CLASS =
-  "w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900/20";
-const LABEL_CLASS = "text-sm font-medium text-slate-700";
+  "w-full rounded-lg border border-stone-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-stone-900/20";
+const LABEL_CLASS = "text-sm font-medium text-stone-700";
 const ERROR_CLASS = "text-xs text-red-600 mt-0.5";
 
 function today(): string {
@@ -130,16 +130,16 @@ export default function RoastForm({ inventoryLots, onSubmit }: RoastFormProps) {
 
   if (uiState === "success" && successId) {
     return (
-      <div className="rounded-xl border border-slate-200 bg-white p-8 text-center">
-        <div className="mb-2 text-lg font-semibold text-slate-900">
+      <div className="rounded-xl border border-stone-200 bg-white p-8 text-center">
+        <div className="mb-2 text-lg font-semibold text-stone-900">
           Roast logged!
         </div>
-        <div className="mb-6 text-sm text-slate-500">
-          ID: <span className="font-mono text-slate-700">{successId}</span>
+        <div className="mb-6 text-sm text-stone-500">
+          ID: <span className="font-mono text-stone-700">{successId}</span>
         </div>
         <button
           onClick={handleLogAnother}
-          className="bg-slate-900 text-white rounded-lg px-4 py-2 text-sm font-medium hover:bg-slate-700"
+          className="bg-stone-900 text-white rounded-xl px-4 py-2 text-sm font-medium hover:bg-stone-700"
         >
           Log another roast
         </button>
@@ -156,8 +156,8 @@ export default function RoastForm({ inventoryLots, onSubmit }: RoastFormProps) {
       )}
 
       {/* Section: Origin & Lot */}
-      <div className="rounded-xl border border-slate-200 bg-white p-6">
-        <h2 className="text-lg font-semibold text-slate-900 mb-4">
+      <div className="rounded-xl border border-stone-200 bg-white p-6">
+        <h2 className="text-lg font-semibold text-stone-900 mb-4">
           Origin &amp; Lot
         </h2>
         <div className="grid grid-cols-2 gap-4">
@@ -262,8 +262,8 @@ export default function RoastForm({ inventoryLots, onSubmit }: RoastFormProps) {
       </div>
 
       {/* Section: Weights */}
-      <div className="rounded-xl border border-slate-200 bg-white p-6">
-        <h2 className="text-lg font-semibold text-slate-900 mb-4">Weights</h2>
+      <div className="rounded-xl border border-stone-200 bg-white p-6">
+        <h2 className="text-lg font-semibold text-stone-900 mb-4">Weights</h2>
         <div className="grid grid-cols-2 gap-4">
           <div>
             <label htmlFor="green_weight_kg" className={LABEL_CLASS}>
@@ -308,8 +308,8 @@ export default function RoastForm({ inventoryLots, onSubmit }: RoastFormProps) {
       </div>
 
       {/* Section: Roast Checkpoints */}
-      <div className="rounded-xl border border-slate-200 bg-white p-6">
-        <h2 className="text-lg font-semibold text-slate-900 mb-4">
+      <div className="rounded-xl border border-stone-200 bg-white p-6">
+        <h2 className="text-lg font-semibold text-stone-900 mb-4">
           Roast Checkpoints
         </h2>
         <div className="grid grid-cols-2 gap-4">
@@ -416,13 +416,13 @@ export default function RoastForm({ inventoryLots, onSubmit }: RoastFormProps) {
       </div>
 
       {/* Section: Notes */}
-      <div className="rounded-xl border border-slate-200 bg-white p-6">
-        <h2 className="text-lg font-semibold text-slate-900 mb-4">Notes</h2>
+      <div className="rounded-xl border border-stone-200 bg-white p-6">
+        <h2 className="text-lg font-semibold text-stone-900 mb-4">Notes</h2>
         <div className="space-y-4">
           <div>
             <label htmlFor="notes" className={LABEL_CLASS}>
               Roast Notes{" "}
-              <span className="text-slate-400 font-normal">(optional)</span>
+              <span className="text-stone-400 font-normal">(optional)</span>
             </label>
             <textarea
               id="notes"
@@ -439,7 +439,7 @@ export default function RoastForm({ inventoryLots, onSubmit }: RoastFormProps) {
           <div>
             <label htmlFor="flavor_notes" className={LABEL_CLASS}>
               Flavor Notes{" "}
-              <span className="text-slate-400 font-normal">(optional)</span>
+              <span className="text-stone-400 font-normal">(optional)</span>
             </label>
             <textarea
               id="flavor_notes"
@@ -462,7 +462,7 @@ export default function RoastForm({ inventoryLots, onSubmit }: RoastFormProps) {
         <button
           type="submit"
           disabled={uiState === "submitting"}
-          className="bg-slate-900 text-white rounded-lg px-6 py-2.5 text-sm font-medium hover:bg-slate-700 disabled:opacity-50 disabled:cursor-not-allowed"
+          className="bg-stone-900 text-white rounded-xl px-6 py-2.5 text-sm font-medium hover:bg-stone-700 disabled:opacity-50 disabled:cursor-not-allowed"
         >
           {uiState === "submitting" ? "Saving…" : "Log Roast"}
         </button>

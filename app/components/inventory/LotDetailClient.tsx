@@ -13,8 +13,8 @@ interface LotDetailClientProps {
 
 const CAN_WRITE: UserRole[] = ["warehouse_manager", "admin"];
 
-const FIELD_CLASS = "text-sm font-medium text-slate-700";
-const VALUE_CLASS = "text-sm text-slate-900 mt-0.5";
+const FIELD_CLASS = "text-sm font-medium text-stone-700";
+const VALUE_CLASS = "text-sm text-stone-900 mt-0.5";
 
 export default function LotDetailClient({
   lot: initialLot,
@@ -100,9 +100,9 @@ export default function LotDetailClient({
   return (
     <div className="max-w-4xl space-y-6">
       {/* Lot detail card */}
-      <div className="rounded-xl border border-slate-200 bg-white p-6">
+      <div className="rounded-xl border border-stone-200 bg-white p-6">
         <div className="flex items-start justify-between mb-4">
-          <h2 className="text-lg font-semibold text-slate-900">Lot Details</h2>
+          <h2 className="text-lg font-semibold text-stone-900">Lot Details</h2>
           {isLowStock && (
             <span className="inline-flex items-center rounded-full bg-red-100 px-2 py-0.5 text-xs font-medium text-red-700">
               Low stock
@@ -170,8 +170,8 @@ export default function LotDetailClient({
 
       {/* Threshold setting — write roles only */}
       {canWrite && (
-        <div className="rounded-xl border border-slate-200 bg-white p-6">
-          <h2 className="text-lg font-semibold text-slate-900 mb-4">
+        <div className="rounded-xl border border-stone-200 bg-white p-6">
+          <h2 className="text-lg font-semibold text-stone-900 mb-4">
             Low-Stock Alert Threshold
           </h2>
           <div className="flex items-center gap-3">
@@ -184,14 +184,14 @@ export default function LotDetailClient({
                 setThresholdStr(e.target.value);
                 setThresholdSaved(false);
               }}
-              className="w-32 rounded-lg border border-slate-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900/20"
+              className="w-32 rounded-lg border border-stone-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-stone-900/20"
               aria-label="Low-stock threshold (kg)"
             />
-            <span className="text-sm text-slate-500">kg</span>
+            <span className="text-sm text-stone-500">kg</span>
             <button
               onClick={handleSaveThreshold}
               disabled={thresholdSaving}
-              className="bg-slate-900 text-white rounded-lg px-4 py-2 text-sm font-medium hover:bg-slate-700 disabled:opacity-50 disabled:cursor-not-allowed"
+              className="bg-stone-900 text-white rounded-xl px-4 py-2 text-sm font-medium hover:bg-stone-700 disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {thresholdSaving ? "Saving…" : "Save"}
             </button>
@@ -218,7 +218,7 @@ export default function LotDetailClient({
           ) : (
             <button
               onClick={() => setShowAdjustForm(true)}
-              className="bg-slate-900 text-white rounded-lg px-4 py-2 text-sm font-medium hover:bg-slate-700"
+              className="bg-stone-900 text-white rounded-xl px-4 py-2 text-sm font-medium hover:bg-stone-700"
             >
               Adjust Stock
             </button>
@@ -228,7 +228,7 @@ export default function LotDetailClient({
 
       {/* Stock history */}
       <div>
-        <h2 className="text-lg font-semibold text-slate-900 mb-3">
+        <h2 className="text-lg font-semibold text-stone-900 mb-3">
           Stock History
         </h2>
         <StockHistoryLog movements={movements} />

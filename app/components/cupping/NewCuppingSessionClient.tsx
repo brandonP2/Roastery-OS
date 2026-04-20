@@ -40,7 +40,7 @@ export default function NewCuppingSessionClient({
 
   return (
     <div className="max-w-4xl">
-      <h1 className="text-lg font-semibold text-slate-900 mb-6">
+      <h1 className="text-lg font-semibold text-stone-900 mb-6">
         New Cupping Session
       </h1>
       <CuppingForm roastOptions={roastOptions} onSubmit={handleSubmit} />

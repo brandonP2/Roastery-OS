@@ -77,6 +77,10 @@ export async function middleware(request: NextRequest) {
   }
 
   // ── Fetch role + deactivation status from profiles ───────────────────────
+  // Note: API routes do not re-check deactivated_at independently. Deactivated
+  // users are banned via Supabase Auth (supabase.auth.admin.updateUserById),
+  // which invalidates their JWT so all subsequent requests fail auth before
+  // reaching business logic.
   const { data: profile } = await supabase
     .from("profiles")
     .select("role, deactivated_at")

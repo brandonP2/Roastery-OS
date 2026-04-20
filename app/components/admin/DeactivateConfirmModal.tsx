@@ -58,12 +58,12 @@ export default function DeactivateConfirmModal({
           </svg>
         </div>
 
-        <h2 className="text-base font-semibold text-slate-900 mb-1">
+        <h2 className="text-base font-semibold text-stone-900 mb-1">
           Deactivate user?
         </h2>
-        <p className="text-sm text-slate-600 mb-5">
+        <p className="text-sm text-stone-600 mb-5">
           This will immediately revoke{" "}
-          <span className="font-medium text-slate-900">{user.email}</span>
+          <span className="font-medium text-stone-900">{user.email}</span>
           &rsquo;s access. This action cannot be undone.
         </p>
 
@@ -78,7 +78,7 @@ export default function DeactivateConfirmModal({
             type="button"
             onClick={onClose}
             disabled={loading}
-            className="rounded-lg border border-slate-200 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-50"
+            className="rounded-lg border border-stone-200 px-4 py-2 text-sm font-medium text-stone-700 hover:bg-stone-50 disabled:opacity-50"
           >
             Cancel
           </button>

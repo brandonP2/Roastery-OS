@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import type { CuppingSession, CuppingScores } from "@/lib/types";
 
-type SessionRow = CuppingSession & { scores: CuppingScores; coffee_origin: string };
+type SessionRow = CuppingSession & { scores: CuppingScores; coffee_origin: string; taster_name: string | null };
 
 interface CuppingSessionListProps {
   sessions: SessionRow[];
@@ -16,7 +16,7 @@ interface CuppingSessionListProps {
 type SortDir = "asc" | "desc";
 
 const TH_CLASS =
-  "text-left bg-slate-50 text-xs font-medium text-slate-500 uppercase tracking-wide px-4 py-3";
+  "text-left bg-stone-50 text-xs font-medium text-stone-500 uppercase tracking-wide px-4 py-3";
 
 export default function CuppingSessionList({
   sessions,
@@ -41,7 +41,7 @@ export default function CuppingSessionList({
 
   if (sessions.length === 0) {
     return (
-      <div className="rounded-xl border border-slate-200 bg-white px-6 py-12 text-center text-sm text-slate-500">
+      <div className="rounded-xl border border-stone-200 bg-white px-6 py-12 text-center text-sm text-stone-500">
         No cupping sessions recorded yet.
       </div>
     );
@@ -49,14 +49,14 @@ export default function CuppingSessionList({
 
   return (
     <div className="space-y-4">
-      <div className="rounded-xl border border-slate-200 bg-white overflow-hidden">
+      <div className="rounded-xl border border-stone-200 bg-white overflow-hidden">
         <table className="w-full text-sm">
           <thead>
-            <tr className="border-b border-slate-200">
+            <tr className="border-b border-stone-200">
               <th className={TH_CLASS}>
                 <button
                   onClick={toggleSort}
-                  className="flex items-center gap-1 hover:text-slate-700"
+                  className="flex items-center gap-1 hover:text-stone-700"
                 >
                   Date
                   <svg
@@ -80,25 +80,25 @@ export default function CuppingSessionList({
               <th className={`${TH_CLASS} text-right`}>Overall Score</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-100">
+          <tbody className="divide-y divide-stone-100">
             {sorted.map((session) => (
               <tr
                 key={session.id}
                 onClick={() => router.push(`/cupping/${session.id}`)}
-                className="hover:bg-slate-50 cursor-pointer"
+                className="hover:bg-stone-50 cursor-pointer"
               >
-                <td className="px-4 py-3 text-slate-700 tabular-nums">
+                <td className="px-4 py-3 text-stone-700 tabular-nums">
                   {session.session_date}
                 </td>
-                <td className="px-4 py-3 text-slate-900 font-medium">
+                <td className="px-4 py-3 text-stone-900 font-medium">
                   {session.coffee_origin}
                 </td>
-                <td className="px-4 py-3 text-slate-500 font-mono text-xs">
-                  {session.taster_id.slice(0, 8)}…
+                <td className="px-4 py-3 text-stone-500">
+                  {session.taster_name ?? "Unknown"}
                 </td>
-                <td className="px-4 py-3 text-right tabular-nums text-slate-900 font-semibold">
+                <td className="px-4 py-3 text-right tabular-nums text-stone-900 font-semibold">
                   {session.scores.overall}
-                  <span className="text-slate-400 font-normal">/10</span>
+                  <span className="text-stone-400 font-normal">/10</span>
                 </td>
               </tr>
             ))}
@@ -108,7 +108,7 @@ export default function CuppingSessionList({
 
       {/* Pagination */}
       {totalPages > 1 && (
-        <div className="flex items-center justify-between text-sm text-slate-500">
+        <div className="flex items-center justify-between text-sm text-stone-500">
           <span>
             Page {page} of {totalPages} &middot; {total} sessions
           </span>
@@ -116,14 +116,14 @@ export default function CuppingSessionList({
             <button
               disabled={page <= 1}
               onClick={() => router.push(`?page=${page - 1}`)}
-              className="px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed"
+              className="px-3 py-1.5 rounded-lg border border-stone-200 hover:bg-stone-100 disabled:opacity-40 disabled:cursor-not-allowed"
             >
               Prev
             </button>
             <button
               disabled={page >= totalPages}
               onClick={() => router.push(`?page=${page + 1}`)}
-              className="px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed"
+              className="px-3 py-1.5 rounded-lg border border-stone-200 hover:bg-stone-100 disabled:opacity-40 disabled:cursor-not-allowed"
             >
               Next
             </button>

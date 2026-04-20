@@ -45,29 +45,29 @@ export default async function CuppingDetailPage({ params }: CuppingDetailPagePro
   const roastRecordRaw = raw.roast_records as unknown;
   const roastRecord = (Array.isArray(roastRecordRaw) ? roastRecordRaw[0] : roastRecordRaw) as { id: string; coffee_origin: string; date: string } | null;
 
-  const FIELD_CLASS = "text-sm font-medium text-slate-700";
-  const VALUE_CLASS = "text-sm text-slate-900 mt-0.5";
+  const FIELD_CLASS = "text-sm font-medium text-stone-700";
+  const VALUE_CLASS = "text-sm text-stone-900 mt-0.5";
 
   return (
     <div className="max-w-4xl space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-lg font-semibold text-slate-900">
+          <h1 className="text-lg font-semibold text-stone-900">
             {roastRecord?.coffee_origin ?? "Cupping Session"}
           </h1>
-          <p className="text-sm text-slate-500 mt-0.5">{session.session_date}</p>
+          <p className="text-sm text-stone-500 mt-0.5">{session.session_date}</p>
         </div>
         <Link
           href="/cupping"
-          className="text-sm text-slate-500 hover:text-slate-700"
+          className="text-sm text-stone-500 hover:text-stone-700"
         >
           &larr; All sessions
         </Link>
       </div>
 
       {/* Session Details */}
-      <div className="rounded-xl border border-slate-200 bg-white p-6">
-        <h2 className="text-lg font-semibold text-slate-900 mb-4">Session Details</h2>
+      <div className="rounded-xl border border-stone-200 bg-white p-6">
+        <h2 className="text-lg font-semibold text-stone-900 mb-4">Session Details</h2>
         <div className="grid grid-cols-2 gap-x-8 gap-y-4">
           <div>
             <p className={FIELD_CLASS}>Session Date</p>
@@ -78,7 +78,7 @@ export default async function CuppingDetailPage({ params }: CuppingDetailPagePro
               <p className={FIELD_CLASS}>Linked Roast</p>
               <Link
                 href={`/roasting/${roastRecord.id}`}
-                className="text-sm text-slate-900 hover:underline mt-0.5 block"
+                className="text-sm text-stone-900 hover:underline mt-0.5 block"
               >
                 {roastRecord.coffee_origin} ({roastRecord.date}) &rarr;
               </Link>
@@ -97,7 +97,7 @@ export default async function CuppingDetailPage({ params }: CuppingDetailPagePro
       {scores ? (
         <CuppingScoreCard scores={scores} />
       ) : (
-        <div className="rounded-xl border border-slate-200 bg-white p-6 text-sm text-slate-500">
+        <div className="rounded-xl border border-stone-200 bg-white p-6 text-sm text-stone-500">
           No scores recorded for this session.
         </div>
       )}

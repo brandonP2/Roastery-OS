@@ -64,11 +64,11 @@ export default function InventoryPageClient({
   return (
     <div className="max-w-6xl space-y-6">
       <div className="flex items-center justify-between">
-        <h1 className="text-lg font-semibold text-slate-900">Inventory</h1>
+        <h1 className="text-lg font-semibold text-stone-900">Inventory</h1>
         {canWrite && !showAddForm && (
           <button
             onClick={() => setShowAddForm(true)}
-            className="bg-slate-900 text-white rounded-lg px-4 py-2 text-sm font-medium hover:bg-slate-700"
+            className="bg-stone-900 text-white rounded-xl px-4 py-2 text-sm font-medium hover:bg-stone-700"
           >
             Add New Lot
           </button>
@@ -76,7 +76,7 @@ export default function InventoryPageClient({
       </div>
 
       {loading && (
-        <p className="text-sm text-slate-500">Refreshing…</p>
+        <p className="text-sm text-stone-500">Refreshing…</p>
       )}
 
       {showAddForm && (

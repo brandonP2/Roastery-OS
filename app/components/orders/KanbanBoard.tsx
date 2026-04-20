@@ -33,6 +33,11 @@ const COLUMNS: { status: OrderStatus; label: string }[] = [
   { status: "delivered", label: "Delivered" },
 ];
 
+const ORDER_STATUSES: OrderStatus[] = ["pending", "in_production", "ready", "delivered"];
+function isOrderStatus(val: unknown): val is OrderStatus {
+  return ORDER_STATUSES.includes(val as OrderStatus);
+}
+
 const COLUMN_COLORS: Record<OrderStatus, string> = {
   pending: "border-t-yellow-400",
   in_production: "border-t-blue-400",
@@ -92,7 +97,9 @@ export default function KanbanBoard({
 
     const orderId = String(active.id);
     const overData = over.data.current as { status?: OrderStatus } | undefined;
-    const targetStatus = overData?.status ?? (over.id as OrderStatus);
+    const rawId = String(over.id);
+    const targetStatus = overData?.status ?? (isOrderStatus(rawId) ? rawId : null);
+    if (!targetStatus) return; // dropped on a card, not a column — ignore
 
     const order = orders.find((o) => o.id === orderId);
     if (!order || order.current_status === targetStatus) return;
@@ -176,11 +183,11 @@ function KanbanColumn({
   return (
     <div
       ref={setNodeRef}
-      className={`rounded-xl border border-slate-200 bg-slate-50 border-t-4 ${colorClass} flex flex-col min-h-[200px]`}
+      className={`rounded-xl border border-stone-200 bg-stone-50 border-t-4 ${colorClass} flex flex-col min-h-[200px]`}
     >
-      <div className="px-3 py-3 flex items-center justify-between border-b border-slate-200">
-        <h3 className="text-sm font-semibold text-slate-700">{label}</h3>
-        <span className="text-xs font-medium text-slate-500 bg-white rounded-full px-2 py-0.5 border border-slate-200">
+      <div className="px-3 py-3 flex items-center justify-between border-b border-stone-200">
+        <h3 className="text-sm font-semibold text-stone-700">{label}</h3>
+        <span className="text-xs font-medium text-stone-500 bg-white rounded-full px-2 py-0.5 border border-stone-200">
           {orders.length}
         </span>
       </div>
@@ -191,7 +198,7 @@ function KanbanColumn({
       >
         <div className="flex-1 px-2 py-2 space-y-2 overflow-y-auto">
           {orders.length === 0 ? (
-            <p className="text-xs text-slate-400 text-center py-6">No orders</p>
+            <p className="text-xs text-stone-400 text-center py-6">No orders</p>
           ) : (
             orders.map((order) => (
               <SortableCard

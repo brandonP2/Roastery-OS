@@ -9,7 +9,7 @@ interface InventoryTableProps {
 }
 
 const TH_CLASS =
-  "text-left bg-slate-50 text-xs font-medium text-slate-500 uppercase tracking-wide px-4 py-3";
+  "text-left bg-stone-50 text-xs font-medium text-stone-500 uppercase tracking-wide px-4 py-3";
 
 export default function InventoryTable({
   lots,
@@ -18,17 +18,17 @@ export default function InventoryTable({
 }: InventoryTableProps) {
   if (lots.length === 0) {
     return (
-      <div className="rounded-xl border border-slate-200 bg-white px-6 py-12 text-center text-sm text-slate-500">
+      <div className="rounded-xl border border-stone-200 bg-white px-6 py-12 text-center text-sm text-stone-500">
         No inventory lots recorded yet.
       </div>
     );
   }
 
   return (
-    <div className="rounded-xl border border-slate-200 bg-white overflow-hidden">
+    <div className="rounded-xl border border-stone-200 bg-white overflow-hidden">
       <table className="w-full text-sm">
         <thead>
-          <tr className="border-b border-slate-200">
+          <tr className="border-b border-stone-200">
             <th className={TH_CLASS}>Origin</th>
             <th className={TH_CLASS}>Farm / Producer</th>
             <th className={TH_CLASS}>Processing</th>
@@ -37,7 +37,7 @@ export default function InventoryTable({
             <th className={`${TH_CLASS} text-center`}>Status</th>
           </tr>
         </thead>
-        <tbody className="divide-y divide-slate-100">
+        <tbody className="divide-y divide-stone-100">
           {lots.map((lot) => {
             const bagsRemaining = Math.floor(
               lot.current_weight_kg / lot.weight_per_bag_kg
@@ -49,22 +49,22 @@ export default function InventoryTable({
               <tr
                 key={lot.id}
                 onClick={() => onRowClick(lot.id)}
-                className="border-t border-slate-100 hover:bg-slate-50 cursor-pointer"
+                className="border-t border-stone-100 hover:bg-stone-50 cursor-pointer"
               >
-                <td className="px-4 py-3 text-slate-900 font-medium">
+                <td className="px-4 py-3 text-stone-900 font-medium">
                   {lot.origin}
                 </td>
-                <td className="px-4 py-3 text-slate-500">
+                <td className="px-4 py-3 text-stone-500">
                   {lot.farm_producer ?? "—"}
                 </td>
-                <td className="px-4 py-3 text-slate-500">
+                <td className="px-4 py-3 text-stone-500">
                   {lot.processing_method}
                 </td>
-                <td className="px-4 py-3 text-right tabular-nums text-slate-900">
+                <td className="px-4 py-3 text-right tabular-nums text-stone-900">
                   {lot.current_weight_kg.toFixed(1)} kg /{" "}
                   {lot.current_weight_lb.toFixed(1)} lb
                 </td>
-                <td className="px-4 py-3 text-right tabular-nums text-slate-700">
+                <td className="px-4 py-3 text-right tabular-nums text-stone-700">
                   {bagsRemaining}
                 </td>
                 <td className="px-4 py-3 text-center">

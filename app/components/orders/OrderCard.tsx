@@ -22,7 +22,7 @@ const STATUS_BADGE: Record<OrderStatus, { label: string; className: string }> = 
   },
   delivered: {
     label: "Delivered",
-    className: "bg-slate-100 text-slate-600",
+    className: "bg-stone-100 text-stone-600",
   },
 };
 
@@ -30,7 +30,7 @@ export default function OrderCard({ order, lotLabel, dragHandleProps }: OrderCar
   const badge = STATUS_BADGE[order.current_status];
 
   return (
-    <div className="rounded-lg border border-slate-200 bg-white shadow-sm hover:shadow-md transition-shadow">
+    <div className="rounded-lg border border-stone-200 bg-white shadow-sm hover:shadow-md transition-shadow">
       {/* Drag handle */}
       <div
         {...dragHandleProps}
@@ -43,7 +43,7 @@ export default function OrderCard({ order, lotLabel, dragHandleProps }: OrderCar
           {badge.label}
         </span>
         <svg
-          className="h-4 w-4 text-slate-300"
+          className="h-4 w-4 text-stone-300"
           fill="none"
           viewBox="0 0 24 24"
           stroke="currentColor"
@@ -55,24 +55,24 @@ export default function OrderCard({ order, lotLabel, dragHandleProps }: OrderCar
       </div>
 
       <Link href={`/orders/${order.id}`} className="block px-3 pb-3">
-        <p className="text-sm font-semibold text-slate-900 truncate">
+        <p className="text-sm font-semibold text-stone-900 truncate">
           {order.customer_name}
         </p>
-        <p className="text-xs text-slate-500 mt-0.5 truncate">{lotLabel}</p>
+        <p className="text-xs text-stone-500 mt-0.5 truncate">{lotLabel}</p>
 
-        <div className="mt-2 flex items-center gap-2 text-xs text-slate-500 tabular-nums">
+        <div className="mt-2 flex items-center gap-2 text-xs text-stone-500 tabular-nums">
           {order.quantity_bags != null && (
             <span>{order.quantity_bags} bags</span>
           )}
           {order.quantity_bags != null && order.quantity_kg != null && (
-            <span className="text-slate-300">·</span>
+            <span className="text-stone-300">·</span>
           )}
           {order.quantity_kg != null && (
             <span>{order.quantity_kg.toFixed(1)} kg</span>
           )}
         </div>
 
-        <p className="mt-1 text-xs text-slate-400">Due: {order.due_date}</p>
+        <p className="mt-1 text-xs text-stone-400">Due: {order.due_date}</p>
       </Link>
     </div>
   );

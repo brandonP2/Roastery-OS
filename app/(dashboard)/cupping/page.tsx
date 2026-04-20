@@ -4,7 +4,7 @@ import { createClient } from "@/lib/supabase/server";
 import CuppingSessionList from "@/app/components/cupping/CuppingSessionList";
 import type { CuppingSession, CuppingScores } from "@/lib/types";
 
-type SessionRow = CuppingSession & { scores: CuppingScores; coffee_origin: string };
+type SessionRow = CuppingSession & { scores: CuppingScores; coffee_origin: string; taster_name: string | null };
 
 export default async function CuppingPage({
   searchParams,
@@ -26,7 +26,8 @@ export default async function CuppingPage({
     .select(
       `id, roastery_id, roast_record_id, taster_id, session_date, tasting_notes, archived_at, created_at,
        cupping_scores(id, session_id, fragrance_aroma, flavor, aftertaste, acidity, body, balance, sweetness, clean_cup, uniformity, overall),
-       roast_records(coffee_origin)`,
+       roast_records(coffee_origin),
+       taster:profiles!cupping_sessions_taster_id_fkey(full_name)`,
       { count: "exact" }
     )
     .eq("roastery_id", roasteryId)
@@ -38,6 +39,8 @@ export default async function CuppingPage({
     const scoresArr = s.cupping_scores as CuppingScores[] | null;
     const roastRecordRaw = s.roast_records as unknown;
     const roastRecord = (Array.isArray(roastRecordRaw) ? roastRecordRaw[0] : roastRecordRaw) as { coffee_origin: string } | null;
+    const tasterRaw = s.taster as unknown;
+    const tasterProfile = (Array.isArray(tasterRaw) ? tasterRaw[0] : tasterRaw) as { full_name: string | null } | null;
     const scores: CuppingScores = scoresArr?.[0] ?? {
       id: "",
       session_id: s.id,
@@ -63,6 +66,7 @@ export default async function CuppingPage({
       created_at: s.created_at as string,
       scores,
       coffee_origin: roastRecord?.coffee_origin ?? "Unknown",
+      taster_name: tasterProfile?.full_name ?? null,
     };
   });
 
@@ -71,11 +75,11 @@ export default async function CuppingPage({
   return (
     <div className="max-w-6xl space-y-6">
       <div className="flex items-center justify-between">
-        <h1 className="text-lg font-semibold text-slate-900">Cupping Sessions</h1>
+        <h1 className="text-lg font-semibold text-stone-900">Cupping Sessions</h1>
         {canCreateSession && (
           <Link
             href="/cupping/new"
-            className="bg-slate-900 text-white rounded-lg px-4 py-2 text-sm font-medium hover:bg-slate-700"
+            className="bg-stone-900 text-white rounded-xl px-4 py-2 text-sm font-medium hover:bg-stone-700"
           >
             New Session
           </Link>

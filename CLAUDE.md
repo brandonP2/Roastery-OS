@@ -6,6 +6,7 @@ A roastery team can digitize every batch, inventory movement, cupping session, a
 - `npm run dev` — start dev server
 - `npx tsc --noEmit` — type check
 - `npx tsx scripts/spike-supabase.ts` — validate Supabase connection + RLS
+- `npx tsx scripts/seed-admin.ts` — seed `Demo Roastery` + admin account (`admin@roastery.dev` / `Admin1234!`)
 - `npx tsx scripts/spike-[service].ts` — test a specific integration
 
 ## Tech Stack
@@ -57,23 +58,18 @@ V1 serves one roastery. Schema includes a `roastery_id` foreign key on all core 
 - **Phase 2–4 — Build:** ✅ All 5 modules built (2026-04-19). TypeScript: 0 errors.
   - Foundation, Roasting, Inventory, Cupping, Orders, User Management — all wired.
 - **Phase 5 — Integration:** ⏭️ Pending manual end-to-end test in browser.
-- **Phase 6 — QA:** 🟡 Code review complete. 1 CRITICAL fixed, 6 WARNINGS open (see below).
+- **Phase 6 — QA:** ✅ Complete (2026-04-20). All 6 warnings resolved, 0 TS errors.
 
-## Open QA Warnings (non-blocking polish)
-| # | File | Issue |
-|---|------|-------|
-| WARN-01 | `lib/tools/orders.ts` | Add comment explaining role-broadcast notifications design |
-| WARN-02 | `app/components/cupping/CuppingSessionList.tsx` | Shows truncated `taster_id` UUID — list endpoint should join `profiles(full_name)` |
-| WARN-03 | `app/components/AppNotificationBell.tsx` | Fetch failure is silent — add error indicator |
-| WARN-04 | `app/components/admin/InviteUserForm.tsx` | `as UserRole` cast — replace with `isUserRole()` guard |
-| WARN-05 | `app/components/orders/KanbanBoard.tsx` | DnD fallback casts `over.id as OrderStatus` — validate before optimistic update |
-| WARN-06 | `middleware.ts` | API routes don't check `deactivated_at` directly (Supabase ban mitigates) |
+## Session Gotchas (fixed 2026-04-20)
+- **Root `app/page.tsx`** now redirects to `/login` (was the default Next.js template).
+- **Middleware `/dashboard` redirect** now skips when `ROLE_HOME[role] === "/dashboard"` — previously caused infinite redirect loop for admins (whose home IS `/dashboard`).
+- **Cupping list taster_name:** `listSessions` joins `profiles!cupping_sessions_taster_id_fkey(full_name)` so the UI shows the taster's name instead of a truncated UUID.
+- **`dotenv/config` does NOT load `.env.local`** — scripts must use `config({ path: ".env.local" })` explicitly.
 
 ## Next Steps
 1. **Apply migration `0005_order_trigger.sql`** in Supabase SQL Editor (notify_head_roasters trigger). Previous migrations 0001–0003 already applied.
-2. **Manual browser test** via `npm run dev`: login → invite a test user → create a lot → log a roast (verify inventory deducts) → cupping session → order (verify Head Roaster bell fires via realtime) → drag Kanban.
-3. Address QA warnings (optional polish) — WARN-02 and WARN-04 are the highest signal.
-4. When ready to ship: run `/land-and-deploy`.
+2. **Manual browser test** via `npm run dev`: login with seeded admin → invite a test user → create a lot → log a roast (verify inventory deducts) → cupping session → order (verify Head Roaster bell fires via realtime) → drag Kanban.
+3. When ready to ship: run `/land-and-deploy`. Remote: https://github.com/brandonP2/Roastery-OS
 
 ## Off-Limits (V1)
 - No mobile optimization

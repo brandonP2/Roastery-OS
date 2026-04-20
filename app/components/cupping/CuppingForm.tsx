@@ -16,8 +16,8 @@ interface FormErrors {
 }
 
 const INPUT_CLASS =
-  "w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900/20";
-const LABEL_CLASS = "text-sm font-medium text-slate-700";
+  "w-full rounded-lg border border-stone-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-stone-900/20";
+const LABEL_CLASS = "text-sm font-medium text-stone-700";
 const ERROR_CLASS = "text-xs text-red-600 mt-0.5";
 
 function today(): string {
@@ -128,16 +128,16 @@ export default function CuppingForm({ roastOptions, onSubmit }: CuppingFormProps
 
   if (uiState === "success") {
     return (
-      <div className="rounded-xl border border-slate-200 bg-white p-8 text-center">
-        <div className="mb-2 text-lg font-semibold text-slate-900">
+      <div className="rounded-xl border border-stone-200 bg-white p-8 text-center">
+        <div className="mb-2 text-lg font-semibold text-stone-900">
           Session saved
         </div>
-        <p className="text-sm text-slate-500 mb-6">
+        <p className="text-sm text-stone-500 mb-6">
           The cupping session has been recorded successfully.
         </p>
         <button
           onClick={handleLogAnother}
-          className="bg-slate-900 text-white rounded-lg px-4 py-2 text-sm font-medium hover:bg-slate-700"
+          className="bg-stone-900 text-white rounded-xl px-4 py-2 text-sm font-medium hover:bg-stone-700"
         >
           Log another session
         </button>
@@ -154,8 +154,8 @@ export default function CuppingForm({ roastOptions, onSubmit }: CuppingFormProps
       )}
 
       {/* Roast + Date */}
-      <div className="rounded-xl border border-slate-200 bg-white p-6">
-        <h2 className="text-lg font-semibold text-slate-900 mb-4">Session Info</h2>
+      <div className="rounded-xl border border-stone-200 bg-white p-6">
+        <h2 className="text-lg font-semibold text-stone-900 mb-4">Session Info</h2>
         <div className="grid grid-cols-2 gap-4">
           <div className="col-span-2">
             <label htmlFor="roast_record_id" className={LABEL_CLASS}>
@@ -204,9 +204,9 @@ export default function CuppingForm({ roastOptions, onSubmit }: CuppingFormProps
       </div>
 
       {/* SCA Scores */}
-      <div className="rounded-xl border border-slate-200 bg-white p-6">
-        <h2 className="text-lg font-semibold text-slate-900 mb-1">SCA Scores</h2>
-        <p className="text-sm text-slate-500 mb-4">Rate each attribute from 1 (low) to 10 (high).</p>
+      <div className="rounded-xl border border-stone-200 bg-white p-6">
+        <h2 className="text-lg font-semibold text-stone-900 mb-1">SCA Scores</h2>
+        <p className="text-sm text-stone-500 mb-4">Rate each attribute from 1 (low) to 10 (high).</p>
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-5">
           {SCA_ATTRIBUTES.map((attr) => (
             <div key={attr.key}>
@@ -233,10 +233,10 @@ export default function CuppingForm({ roastOptions, onSubmit }: CuppingFormProps
       </div>
 
       {/* Tasting Notes */}
-      <div className="rounded-xl border border-slate-200 bg-white p-6">
-        <h2 className="text-lg font-semibold text-slate-900 mb-4">Tasting Notes</h2>
+      <div className="rounded-xl border border-stone-200 bg-white p-6">
+        <h2 className="text-lg font-semibold text-stone-900 mb-4">Tasting Notes</h2>
         <label htmlFor="tasting_notes" className={LABEL_CLASS}>
-          Notes <span className="text-slate-400 font-normal">(optional)</span>
+          Notes <span className="text-stone-400 font-normal">(optional)</span>
         </label>
         <textarea
           id="tasting_notes"
@@ -255,7 +255,7 @@ export default function CuppingForm({ roastOptions, onSubmit }: CuppingFormProps
         <button
           type="submit"
           disabled={uiState === "submitting"}
-          className="bg-slate-900 text-white rounded-lg px-6 py-2.5 text-sm font-medium hover:bg-slate-700 disabled:opacity-50 disabled:cursor-not-allowed"
+          className="bg-stone-900 text-white rounded-xl px-6 py-2.5 text-sm font-medium hover:bg-stone-700 disabled:opacity-50 disabled:cursor-not-allowed"
         >
           {uiState === "submitting" ? "Saving…" : "Save Session"}
         </button>

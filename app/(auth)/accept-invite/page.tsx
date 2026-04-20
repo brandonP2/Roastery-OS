@@ -53,22 +53,22 @@ export default function AcceptInvitePage() {
     <div className="w-full max-w-sm">
       {/* Brand */}
       <div className="mb-8 text-center">
-        <h1 className="text-2xl font-semibold text-slate-900 tracking-tight">
+        <h1 className="text-2xl font-semibold text-stone-900 tracking-tight">
           Roastery OS
         </h1>
-        <p className="mt-1 text-sm text-slate-500">
+        <p className="mt-1 text-sm text-stone-500">
           Set your password to complete account setup
         </p>
       </div>
 
       {/* Card */}
-      <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-8">
+      <div className="bg-white rounded-xl shadow-sm border border-stone-200 p-8">
         <form onSubmit={handleSubmit} noValidate className="space-y-5">
           {/* Password */}
           <div>
             <label
               htmlFor="password"
-              className="block text-sm font-medium text-slate-700 mb-1.5"
+              className="block text-sm font-medium text-stone-700 mb-1.5"
             >
               New password
             </label>
@@ -81,7 +81,7 @@ export default function AcceptInvitePage() {
               onChange={(e) => setPassword(e.target.value)}
               disabled={uiState === "loading"}
               placeholder="Min. 8 characters"
-              className="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 shadow-xs focus:border-slate-500 focus:outline-none focus:ring-2 focus:ring-slate-500/20 disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full rounded-lg border border-stone-300 bg-white px-3.5 py-2.5 text-sm text-stone-900 placeholder-stone-400 shadow-xs focus:border-stone-500 focus:outline-none focus:ring-2 focus:ring-stone-500/20 disabled:opacity-50 disabled:cursor-not-allowed"
             />
           </div>
 
@@ -89,7 +89,7 @@ export default function AcceptInvitePage() {
           <div>
             <label
               htmlFor="confirm-password"
-              className="block text-sm font-medium text-slate-700 mb-1.5"
+              className="block text-sm font-medium text-stone-700 mb-1.5"
             >
               Confirm password
             </label>
@@ -102,7 +102,7 @@ export default function AcceptInvitePage() {
               onChange={(e) => setConfirmPassword(e.target.value)}
               disabled={uiState === "loading"}
               placeholder="Repeat your password"
-              className="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 shadow-xs focus:border-slate-500 focus:outline-none focus:ring-2 focus:ring-slate-500/20 disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full rounded-lg border border-stone-300 bg-white px-3.5 py-2.5 text-sm text-stone-900 placeholder-stone-400 shadow-xs focus:border-stone-500 focus:outline-none focus:ring-2 focus:ring-stone-500/20 disabled:opacity-50 disabled:cursor-not-allowed"
             />
           </div>
 
@@ -117,7 +117,7 @@ export default function AcceptInvitePage() {
           <button
             type="submit"
             disabled={uiState === "loading"}
-            className="w-full flex items-center justify-center gap-2 rounded-lg bg-slate-900 px-4 py-2.5 text-sm font-medium text-white hover:bg-slate-700 focus:outline-none focus:ring-2 focus:ring-slate-900/30 disabled:opacity-60 disabled:cursor-not-allowed transition-colors"
+            className="w-full flex items-center justify-center gap-2 rounded-lg bg-stone-900 px-4 py-2.5 text-sm font-medium text-white hover:bg-stone-700 focus:outline-none focus:ring-2 focus:ring-stone-900/30 disabled:opacity-60 disabled:cursor-not-allowed transition-colors"
           >
             {uiState === "loading" ? (
               <>

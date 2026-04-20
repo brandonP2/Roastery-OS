@@ -30,7 +30,7 @@ export default function RoastDetailClient({ roast }: RoastDetailClientProps) {
   return (
     <div className="space-y-6">
       {/* Ghost selector */}
-      <div className="rounded-xl border border-slate-200 bg-white p-5">
+      <div className="rounded-xl border border-stone-200 bg-white p-5">
         <GhostSelector
           origin={roast.coffee_origin}
           currentRoastId={roast.id}
@@ -39,8 +39,8 @@ export default function RoastDetailClient({ roast }: RoastDetailClientProps) {
       </div>
 
       {/* Chart */}
-      <div className="rounded-xl border border-slate-200 bg-white p-6">
-        <h2 className="text-lg font-semibold text-slate-900 mb-4">
+      <div className="rounded-xl border border-stone-200 bg-white p-6">
+        <h2 className="text-lg font-semibold text-stone-900 mb-4">
           Roast Curve
         </h2>
         <CheckpointChart

@@ -16,8 +16,8 @@ interface FormErrors {
 }
 
 const INPUT_CLASS =
-  "w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900/20";
-const LABEL_CLASS = "text-sm font-medium text-slate-700";
+  "w-full rounded-lg border border-stone-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-stone-900/20";
+const LABEL_CLASS = "text-sm font-medium text-stone-700";
 const ERROR_CLASS = "text-xs text-red-600 mt-0.5";
 
 function today(): string {
@@ -100,14 +100,14 @@ export default function OrderForm({ lotOptions, onSubmit }: OrderFormProps) {
 
   if (uiState === "success") {
     return (
-      <div className="rounded-xl border border-slate-200 bg-white p-8 text-center">
-        <div className="mb-2 text-lg font-semibold text-slate-900">Order created</div>
-        <p className="text-sm text-slate-500 mb-6">
+      <div className="rounded-xl border border-stone-200 bg-white p-8 text-center">
+        <div className="mb-2 text-lg font-semibold text-stone-900">Order created</div>
+        <p className="text-sm text-stone-500 mb-6">
           The order has been added to the board.
         </p>
         <button
           onClick={handleCreateAnother}
-          className="bg-slate-900 text-white rounded-lg px-4 py-2 text-sm font-medium hover:bg-slate-700"
+          className="bg-stone-900 text-white rounded-xl px-4 py-2 text-sm font-medium hover:bg-stone-700"
         >
           Create another order
         </button>
@@ -123,8 +123,8 @@ export default function OrderForm({ lotOptions, onSubmit }: OrderFormProps) {
         </div>
       )}
 
-      <div className="rounded-xl border border-slate-200 bg-white p-6">
-        <h2 className="text-lg font-semibold text-slate-900 mb-4">Order Details</h2>
+      <div className="rounded-xl border border-stone-200 bg-white p-6">
+        <h2 className="text-lg font-semibold text-stone-900 mb-4">Order Details</h2>
         <div className="grid grid-cols-2 gap-4">
           {/* Customer Name */}
           <div className="col-span-2">
@@ -171,7 +171,7 @@ export default function OrderForm({ lotOptions, onSubmit }: OrderFormProps) {
           <div>
             <label htmlFor="quantity_bags" className={LABEL_CLASS}>
               Quantity (bags){" "}
-              <span className="text-slate-400 font-normal">(optional)</span>
+              <span className="text-stone-400 font-normal">(optional)</span>
             </label>
             <input
               id="quantity_bags"
@@ -193,7 +193,7 @@ export default function OrderForm({ lotOptions, onSubmit }: OrderFormProps) {
           <div>
             <label htmlFor="quantity_kg" className={LABEL_CLASS}>
               Quantity (kg){" "}
-              <span className="text-slate-400 font-normal">(optional)</span>
+              <span className="text-stone-400 font-normal">(optional)</span>
             </label>
             <input
               id="quantity_kg"
@@ -229,10 +229,10 @@ export default function OrderForm({ lotOptions, onSubmit }: OrderFormProps) {
         </div>
       </div>
 
-      <div className="rounded-xl border border-slate-200 bg-white p-6">
-        <h2 className="text-lg font-semibold text-slate-900 mb-4">Notes</h2>
+      <div className="rounded-xl border border-stone-200 bg-white p-6">
+        <h2 className="text-lg font-semibold text-stone-900 mb-4">Notes</h2>
         <label htmlFor="notes" className={LABEL_CLASS}>
-          Notes <span className="text-slate-400 font-normal">(optional)</span>
+          Notes <span className="text-stone-400 font-normal">(optional)</span>
         </label>
         <textarea
           id="notes"
@@ -250,7 +250,7 @@ export default function OrderForm({ lotOptions, onSubmit }: OrderFormProps) {
         <button
           type="submit"
           disabled={uiState === "submitting"}
-          className="bg-slate-900 text-white rounded-lg px-6 py-2.5 text-sm font-medium hover:bg-slate-700 disabled:opacity-50 disabled:cursor-not-allowed"
+          className="bg-stone-900 text-white rounded-xl px-6 py-2.5 text-sm font-medium hover:bg-stone-700 disabled:opacity-50 disabled:cursor-not-allowed"
         >
           {uiState === "submitting" ? "Creating…" : "Create Order"}
         </button>

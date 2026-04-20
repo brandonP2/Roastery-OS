@@ -18,11 +18,11 @@ const ROLE_BADGE_COLORS: Record<UserRole, string> = {
   warehouse_manager: "bg-blue-100 text-blue-700",
   sales_person: "bg-purple-100 text-purple-700",
   taster: "bg-teal-100 text-teal-700",
-  admin: "bg-slate-900 text-white",
+  admin: "bg-stone-900 text-white",
 };
 
 const TH_CLASS =
-  "text-left bg-slate-50 text-xs font-medium text-slate-500 uppercase tracking-wide px-4 py-3";
+  "text-left bg-stone-50 text-xs font-medium text-stone-500 uppercase tracking-wide px-4 py-3";
 
 function formatDate(iso: string): string {
   return new Date(iso).toLocaleDateString(undefined, {
@@ -35,17 +35,17 @@ function formatDate(iso: string): string {
 export default function UserTable({ users, onDeactivate }: UserTableProps) {
   if (users.length === 0) {
     return (
-      <div className="rounded-xl border border-slate-200 bg-white px-6 py-12 text-center text-sm text-slate-500">
+      <div className="rounded-xl border border-stone-200 bg-white px-6 py-12 text-center text-sm text-stone-500">
         No users found.
       </div>
     );
   }
 
   return (
-    <div className="rounded-xl border border-slate-200 bg-white overflow-hidden">
+    <div className="rounded-xl border border-stone-200 bg-white overflow-hidden">
       <table className="w-full text-sm">
         <thead>
-          <tr className="border-b border-slate-200">
+          <tr className="border-b border-stone-200">
             <th className={TH_CLASS}>Email</th>
             <th className={TH_CLASS}>Role</th>
             <th className={`${TH_CLASS} text-center`}>Status</th>
@@ -53,17 +53,17 @@ export default function UserTable({ users, onDeactivate }: UserTableProps) {
             <th className={`${TH_CLASS} text-right`}>Actions</th>
           </tr>
         </thead>
-        <tbody className="divide-y divide-slate-100">
+        <tbody className="divide-y divide-stone-100">
           {users.map((user) => {
             const isActive = user.deactivated_at === null;
             return (
-              <tr key={user.id} className="hover:bg-slate-50">
-                <td className="px-4 py-3 text-slate-900">
+              <tr key={user.id} className="hover:bg-stone-50">
+                <td className="px-4 py-3 text-stone-900">
                   <div>
                     {user.full_name && (
                       <p className="font-medium">{user.full_name}</p>
                     )}
-                    <p className={user.full_name ? "text-xs text-slate-500" : "font-medium"}>
+                    <p className={user.full_name ? "text-xs text-stone-500" : "font-medium"}>
                       {user.email}
                     </p>
                   </div>
@@ -86,7 +86,7 @@ export default function UserTable({ users, onDeactivate }: UserTableProps) {
                     </span>
                   )}
                 </td>
-                <td className="px-4 py-3 text-slate-500 tabular-nums">
+                <td className="px-4 py-3 text-stone-500 tabular-nums">
                   {formatDate(user.created_at)}
                 </td>
                 <td className="px-4 py-3 text-right">

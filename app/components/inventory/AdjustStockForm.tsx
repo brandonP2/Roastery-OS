@@ -13,9 +13,9 @@ interface AdjustStockFormProps {
 type FormState = "idle" | "submitting" | "success";
 
 const INPUT_CLASS =
-  "w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900/20";
+  "w-full rounded-lg border border-stone-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-stone-900/20";
 
-const LABEL_CLASS = "block text-sm font-medium text-slate-700 mb-1";
+const LABEL_CLASS = "block text-sm font-medium text-stone-700 mb-1";
 
 export default function AdjustStockForm({
   lotId: _lotId,
@@ -73,7 +73,7 @@ export default function AdjustStockForm({
 
   if (formState === "success") {
     return (
-      <div className="rounded-xl border border-slate-200 bg-white p-6 text-center">
+      <div className="rounded-xl border border-stone-200 bg-white p-6 text-center">
         <p className="text-sm font-medium text-green-700">
           Stock adjusted successfully!
         </p>
@@ -84,9 +84,9 @@ export default function AdjustStockForm({
   return (
     <form
       onSubmit={handleSubmit}
-      className="rounded-xl border border-slate-200 bg-white p-6 space-y-4"
+      className="rounded-xl border border-stone-200 bg-white p-6 space-y-4"
     >
-      <h2 className="text-lg font-semibold text-slate-900">Adjust Stock</h2>
+      <h2 className="text-lg font-semibold text-stone-900">Adjust Stock</h2>
 
       {errors._form && (
         <p className="text-sm text-red-600">{errors._form}</p>
@@ -95,7 +95,7 @@ export default function AdjustStockForm({
       <div>
         <label className={LABEL_CLASS} htmlFor="delta_kg">
           Adjustment (kg)
-          <span className="ml-1 font-normal text-slate-500">
+          <span className="ml-1 font-normal text-stone-500">
             — positive to add, negative to remove
           </span>
         </label>
@@ -117,13 +117,13 @@ export default function AdjustStockForm({
       {newWeight !== null && (
         <p
           className={`text-sm font-medium ${
-            wouldGoNegative ? "text-red-600" : "text-slate-700"
+            wouldGoNegative ? "text-red-600" : "text-stone-700"
           }`}
         >
           New stock:{" "}
           <span
             className={
-              wouldGoNegative ? "text-red-700 font-semibold" : "text-slate-900 font-semibold"
+              wouldGoNegative ? "text-red-700 font-semibold" : "text-stone-900 font-semibold"
             }
           >
             {newWeight.toFixed(1)} kg
@@ -157,7 +157,7 @@ export default function AdjustStockForm({
         <button
           type="submit"
           disabled={formState === "submitting" || wouldGoNegative}
-          className="bg-slate-900 text-white rounded-lg px-4 py-2 text-sm font-medium hover:bg-slate-700 disabled:opacity-50 disabled:cursor-not-allowed"
+          className="bg-stone-900 text-white rounded-xl px-4 py-2 text-sm font-medium hover:bg-stone-700 disabled:opacity-50 disabled:cursor-not-allowed"
         >
           {formState === "submitting" ? "Saving…" : "Save Adjustment"}
         </button>
@@ -165,7 +165,7 @@ export default function AdjustStockForm({
           type="button"
           onClick={onCancel}
           disabled={formState === "submitting"}
-          className="rounded-lg border border-slate-200 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-50 disabled:cursor-not-allowed"
+          className="rounded-lg border border-stone-200 px-4 py-2 text-sm font-medium text-stone-700 hover:bg-stone-50 disabled:opacity-50 disabled:cursor-not-allowed"
         >
           Cancel
         </button>

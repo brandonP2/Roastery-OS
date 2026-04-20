@@ -12,9 +12,9 @@ interface AddLotFormProps {
 type FormState = "idle" | "submitting" | "success";
 
 const INPUT_CLASS =
-  "w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900/20";
+  "w-full rounded-lg border border-stone-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-stone-900/20";
 
-const LABEL_CLASS = "block text-sm font-medium text-slate-700 mb-1";
+const LABEL_CLASS = "block text-sm font-medium text-stone-700 mb-1";
 
 export default function AddLotForm({ onSubmit, onCancel }: AddLotFormProps) {
   const [formState, setFormState] = useState<FormState>("idle");
@@ -75,7 +75,7 @@ export default function AddLotForm({ onSubmit, onCancel }: AddLotFormProps) {
 
   if (formState === "success") {
     return (
-      <div className="rounded-xl border border-slate-200 bg-white p-6 text-center">
+      <div className="rounded-xl border border-stone-200 bg-white p-6 text-center">
         <p className="text-sm font-medium text-green-700">
           Lot added successfully!
         </p>
@@ -86,9 +86,9 @@ export default function AddLotForm({ onSubmit, onCancel }: AddLotFormProps) {
   return (
     <form
       onSubmit={handleSubmit}
-      className="rounded-xl border border-slate-200 bg-white p-6 space-y-4"
+      className="rounded-xl border border-stone-200 bg-white p-6 space-y-4"
     >
-      <h2 className="text-lg font-semibold text-slate-900">Add New Lot</h2>
+      <h2 className="text-lg font-semibold text-stone-900">Add New Lot</h2>
 
       {errors._form && (
         <p className="text-sm text-red-600">{errors._form}</p>
@@ -207,9 +207,9 @@ export default function AddLotForm({ onSubmit, onCancel }: AddLotFormProps) {
 
       {/* Live total weight preview */}
       {totalWeight !== null && (
-        <p className="text-sm text-slate-600">
+        <p className="text-sm text-stone-600">
           Total Weight:{" "}
-          <span className="font-semibold text-slate-900">
+          <span className="font-semibold text-stone-900">
             {totalWeight.toFixed(1)} kg
           </span>
         </p>
@@ -239,7 +239,7 @@ export default function AddLotForm({ onSubmit, onCancel }: AddLotFormProps) {
         <button
           type="submit"
           disabled={formState === "submitting"}
-          className="bg-slate-900 text-white rounded-lg px-4 py-2 text-sm font-medium hover:bg-slate-700 disabled:opacity-50 disabled:cursor-not-allowed"
+          className="bg-stone-900 text-white rounded-xl px-4 py-2 text-sm font-medium hover:bg-stone-700 disabled:opacity-50 disabled:cursor-not-allowed"
         >
           {formState === "submitting" ? "Adding…" : "Add Lot"}
         </button>
@@ -247,7 +247,7 @@ export default function AddLotForm({ onSubmit, onCancel }: AddLotFormProps) {
           type="button"
           onClick={onCancel}
           disabled={formState === "submitting"}
-          className="rounded-lg border border-slate-200 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-50 disabled:cursor-not-allowed"
+          className="rounded-lg border border-stone-200 px-4 py-2 text-sm font-medium text-stone-700 hover:bg-stone-50 disabled:opacity-50 disabled:cursor-not-allowed"
         >
           Cancel
         </button>

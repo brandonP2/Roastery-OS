@@ -183,6 +183,9 @@ export async function getOrderHistory(
 // ---------------------------------------------------------------------------
 // getUnreadNotifications
 // Returns all unread notifications for the calling user's role.
+// Notifications are broadcast to all users sharing a role (e.g. all Head
+// Roasters in the roastery) rather than to a specific user — per PRD FR-18.
+// The _userId param is reserved for future per-user filtering.
 // ---------------------------------------------------------------------------
 
 export async function getUnreadNotifications(

@@ -42,7 +42,7 @@ export default function NewRoastPageClient({
 
   return (
     <div className="max-w-6xl">
-      <h1 className="text-lg font-semibold text-slate-900 mb-6">
+      <h1 className="text-lg font-semibold text-stone-900 mb-6">
         Log New Roast
       </h1>
       <RoastForm inventoryLots={inventoryLots} onSubmit={handleSubmit} />

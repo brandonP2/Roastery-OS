@@ -121,7 +121,7 @@ export async function getSessionById(
 export async function listSessions(
   filters: ListCuppingSessionsQuery,
   roasteryId: string
-): Promise<PaginatedResponse<CuppingSession & { scores: CuppingScores; coffee_origin: string }>> {
+): Promise<PaginatedResponse<CuppingSession & { scores: CuppingScores; coffee_origin: string; taster_name: string | null }>> {
   const supabase = await createClient();
 
   const { page, per_page, date_from, date_to, coffee_origin } = filters;
@@ -131,7 +131,7 @@ export async function listSessions(
   let query = supabase
     .from("cupping_sessions")
     .select(
-      `*, scores:cupping_scores(*), roast_record:roast_records(coffee_origin)`,
+      `*, scores:cupping_scores(*), roast_record:roast_records(coffee_origin), taster:profiles!cupping_sessions_taster_id_fkey(full_name)`,
       { count: "exact" }
     )
     .eq("roastery_id", roasteryId)
@@ -153,6 +153,7 @@ export async function listSessions(
   type RawRow = CuppingSession & {
     scores: CuppingScores[] | CuppingScores | null;
     roast_record: { coffee_origin: string } | { coffee_origin: string }[] | null;
+    taster: { full_name: string | null } | { full_name: string | null }[] | null;
   };
 
   const rows = (data ?? []) as RawRow[];
@@ -162,11 +163,13 @@ export async function listSessions(
     const roastRecord = Array.isArray(row.roast_record)
       ? row.roast_record[0]
       : row.roast_record;
+    const tasterProfile = Array.isArray(row.taster) ? row.taster[0] : row.taster;
 
     return {
       ...row,
       scores: scores as CuppingScores,
       coffee_origin: roastRecord?.coffee_origin ?? "",
+      taster_name: tasterProfile?.full_name ?? null,
     };
   });
 
